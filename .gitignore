@@ -1,0 +1,26 @@
+# Python Caches & Build Files
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Virtual Environments
+.venv/
+venv/
+
+# Environment Variables & Secrets
+.env
+.streamlit/secrets.toml
+
+# Project Runtime Storage (Regenerated at runtime)
+database/*.db
+vector_db/
+src/smartstudy_ai/database/*.db
+src/smartstudy_ai/vector_db/
+
+# OS & IDE Configuration Files
+.DS_Store
+.vscode/
