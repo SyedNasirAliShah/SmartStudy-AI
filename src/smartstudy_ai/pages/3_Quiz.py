@@ -1,10 +1,9 @@
 import streamlit as st
 from modules.quiz_generator import generate_quiz
 from modules.tracker import save_attempt
-from utils.custom_style import inject_custom_css
+from modules.llm_client import LLMError
 
 st.set_page_config(page_title="Quiz - SmartStudyAI", page_icon="🧠")
-inject_custom_css()
 st.title("🧠 Generate & Take a Quiz")
 
 doc_id = st.session_state.get("current_doc_id")
@@ -22,9 +21,12 @@ else:
 
     if st.button("Generate Quiz", type="primary"):
         with st.spinner("Generating quiz..."):
-            quiz = generate_quiz(doc_id, topic=topic or None, n=num_questions)
-            st.session_state["current_quiz"] = quiz
-            st.session_state["quiz_submitted"] = False
+            try:
+                quiz = generate_quiz(doc_id, topic=topic or None, n=num_questions)
+                st.session_state["current_quiz"] = quiz
+                st.session_state["quiz_submitted"] = False
+            except LLMError as e:
+                st.error(str(e))
 
     quiz = st.session_state.get("current_quiz")
     if quiz:
@@ -37,7 +39,6 @@ else:
                 selected_label = st.radio(
                     f"{i + 1}. {q['question']}", option_labels, key=f"q_{i}", index=None
                 )
-                # Pull just the id ("A") back out of the displayed "A. full text" label.
                 user_answers[i] = selected_label.split(".", 1)[0] if selected_label else None
             submitted = st.form_submit_button("Submit Quiz")
 

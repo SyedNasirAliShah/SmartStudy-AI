@@ -17,12 +17,16 @@ Built for the Applied AI Internship - Final Project Submission.
 - 📊 Performance dashboard tracking per-topic mastery over time
 
 ## Tech Stack
-- **UI:** Streamlit (multipage)
-- **Extraction:** PyMuPDF (PDF), python-pptx (PPTX)
-- **Embeddings:** sentence-transformers (`all-MiniLM-L6-v2`, local, free)
-- **Vector store:** ChromaDB
-- **LLM:** Google Gemini API / Azure OpenAI (swappable)
+- **UI:** Streamlit (multipage), custom navy/amber theme via `.streamlit/config.toml` + injected CSS
+- **Extraction:** PyMuPDF (`pymupdf`) for PDF, python-pptx for PPTX
+- **Chunking:** LangChain (`langchain-text-splitters`) RecursiveCharacterTextSplitter
+- **Embeddings:** LangChain (`langchain-huggingface`) HuggingFaceEmbeddings, `all-MiniLM-L6-v2` (local, free)
+- **Vector store:** LangChain (`langchain-chroma`) over ChromaDB
+- **LLM:** Google Gemini API via LangChain (`langchain-google-genai`), or Azure OpenAI via the `openai` SDK swappable through one config value, with graceful rate-limit/error handling
 - **Tracking:** SQLite + Plotly
+
+## Error Handling
+LLM calls (rate limits, invalid keys, malformed responses) are caught and converted into a single `LLMError` type with a user-facing message, so failures show a clean in-app notice instead of a raw traceback during the live demo.
 
 ## Data
 

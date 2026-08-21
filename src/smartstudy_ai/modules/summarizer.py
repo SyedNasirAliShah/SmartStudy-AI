@@ -1,9 +1,4 @@
-"""
-Generates a document-level OR topic-specific summary.
-- No topic: summarizes every chunk in the document (whole-document view).
-- Topic given: retrieves only the most relevant chunks for that topic (RAG)
-  and summarizes just those, so the summary stays focused.
-"""
+
 from modules.vector_store import get_all_chunks, retrieve_relevant_chunks
 from modules.llm_client import call_llm
 from utils.logger import get_logger

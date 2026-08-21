@@ -1,13 +1,4 @@
-"""
-Generates multiple-choice quizzes from the whole document or a
-specific topic, requesting strict JSON so the UI can render it reliably.
 
-The LLM doesn't always follow the requested schema exactly (e.g. it may
-return options as plain strings instead of {"id","text"} objects, or
-correct_answer instead of correct_option_id). normalize_quiz() below
-fixes the response into one guaranteed shape no matter what variant
-comes back, so pages/3_Quiz.py never has to guess.
-"""
 from modules.vector_store import get_all_chunks, retrieve_relevant_chunks
 from modules.llm_client import call_llm_json
 from config import DEFAULT_QUIZ_LENGTH

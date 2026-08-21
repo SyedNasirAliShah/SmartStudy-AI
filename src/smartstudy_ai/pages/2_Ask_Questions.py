@@ -1,9 +1,8 @@
 import streamlit as st
 from modules.qa_engine import answer_question
-from utils.custom_style import inject_custom_css
+from modules.llm_client import LLMError
 
 st.set_page_config(page_title="Ask Questions - SmartStudyAI", page_icon="💬")
-inject_custom_css()
 st.title("💬 Ask Questions About Your Document")
 
 doc_id = st.session_state.get("current_doc_id")
@@ -38,6 +37,9 @@ else:
 
         with st.chat_message("assistant"):
             with st.spinner("Thinking..."):
-                answer = answer_question(doc_id, question, allow_general_knowledge=allow_fallback)
-                st.markdown(answer)
-        st.session_state["chat_history"].append(("assistant", answer))
+                try:
+                    answer = answer_question(doc_id, question, allow_general_knowledge=allow_fallback)
+                    st.markdown(answer)
+                    st.session_state["chat_history"].append(("assistant", answer))
+                except LLMError as e:
+                    st.error(str(e))

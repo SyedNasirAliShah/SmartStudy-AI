@@ -1,13 +1,4 @@
-"""
-Answers user questions about the document using RAG:
-retrieve relevant chunks, then ask the LLM grounded in that context.
 
-Supports two modes:
-- Strict (default): answers ONLY from the document, refuses if not found.
-- General Knowledge Fallback: if the document doesn't have the answer,
-  the LLM may answer from its own training knowledge, but MUST clearly
-  label that answer as such.
-"""
 from modules.vector_store import retrieve_relevant_chunks
 from modules.llm_client import call_llm
 from utils.logger import get_logger
